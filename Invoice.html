@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Invoice</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 20px;
+  color: white;
+}
+
+/* Glass Card */
+.invoice-card {
+  max-width: 1000px;
+  margin: auto;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: white;
+  color: #764ba2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+/* Client Section */
+.client-box {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.2);
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+}
+
+th {
+  background: rgba(0,0,0,0.4);
+}
+
+input {
+  width: 70px;
+  padding: 5px;
+  border-radius: 5px;
+  border: none;
+  text-align: center;
+}
+
+/* Totals */
+.totals {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.grand {
+  font-size: 24px;
+  font-weight: bold;
+  color: #00ffcc;
+}
+
+/* Animation */
+.invoice-card {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+  }
+  table, th, td {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="invoice-card">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h1>🚀 Creative Tech Pvt Ltd</h1>
+      <p>Pune, Maharashtra, India</p>
+    </div>
+    <img src="https://tse2.mm.bing.net/th/id/OIP.FrSpWAJl-T_QoVzGOVFzqwHaHa?pid=Api&P=0&h=180"  class="logo" alt="">
+  </div>
+
+  <!-- Client Details -->
+  <div class="client-box">
+    <h3>Client Details</h3>
+    <p><b>Name:</b> Rahul Sharma</p>
+    <p><b>Email:</b> rahul@gmail.com</p>
+    <p><b>Phone:</b> 9370268042</p>
+    <p><b>Address:</b> Mumbai, India</p>
+  </div>
+
+  <!-- Table -->
+  <table id="invoiceTable">
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Qty</th>
+        <th>Rate (₹)</th>
+        <th>Amount (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Web Design</td>
+        <td><input type="number" class="qty" value="1"></td>
+        <td><input type="number" class="rate" value="5000"></td>
+        <td class="amount">0</td>
+      </tr>
+      <tr>
+        <td>Hosting</td>
+        <td><input type="number" class="qty" value="1"></td>
+        <td><input type="number" class="rate" value="1500"></td>
+        <td class="amount">0</td>
+      </tr>
+      <tr>
+        <td>Domain</td>
+        <td><input type="number" class="qty" value="1"></td>
+        <td><input type="number" class="rate" value="800"></td>
+        <td class="amount">0</td>
+      </tr>
+      <tr>
+        <td>SEO</td>
+        <td><input type="number" class="qty" value="1"></td>
+        <td><input type="number" class="rate" value="3000"></td>
+        <td class="amount">0</td>
+      </tr>
+      <tr>
+        <td>Maintenance</td>
+        <td><input type="number" class="qty" value="1"></td>
+        <td><input type="number" class="rate" value="2000"></td>
+        <td class="amount">0</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Totals -->
+  <div class="totals">
+    <p>Subtotal: ₹ <span id="subtotal">0</span></p>
+    <p>GST (18%): ₹ <span id="gst">0</span></p>
+    <p class="grand">Grand Total: ₹ <span id="grandTotal">0</span></p>
+  </div>
+
+</div>
+
+<script>
+function calculateInvoice() {
+  let subtotal = 0;
+
+  document.querySelectorAll("#invoiceTable tbody tr").forEach(row => {
+    let qty = row.querySelector(".qty").value;
+    let rate = row.querySelector(".rate").value;
+    let amount = qty * rate;
+    row.querySelector(".amount").innerText = amount.toFixed(2);
+    subtotal += amount;
+  });
+
+  let gst = subtotal * 0.18;
+  let grandTotal = subtotal + gst;
+
+  document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+  document.getElementById("gst").innerText = gst.toFixed(2);
+  document.getElementById("grandTotal").innerText = grandTotal.toFixed(2);
+}
+
+document.querySelectorAll(".qty, .rate").forEach(input => {
+  input.addEventListener("input", calculateInvoice);
+});
+
+calculateInvoice();
+</script>
+
+</body>
+</html>
